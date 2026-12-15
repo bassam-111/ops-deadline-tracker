@@ -13,7 +13,8 @@ from tracker import (Task, filter_tasks, format_summary, load_tasks,
                      summary_by, to_csv, to_ics, to_json, to_markdown)
 
 HEADER = "id,client,task,owner,due_date,status\n"
-TODAY = date(2027, 1, 16)
+TODAY = date(2026, 12, 12)
+SAMPLE_TODAY = date(2027, 1, 16)  # bundled tasks.csv sample mix date
 SAMPLE = Path(__file__).parents[1] / "tasks.csv"
 
 
@@ -136,7 +137,7 @@ def test_sort_by_due_and_by_priority():
 
 
 def test_format_summary_is_readable():
-    assert format_summary(summary(load_tasks(SAMPLE), TODAY)) == (
+    assert format_summary(summary(load_tasks(SAMPLE), SAMPLE_TODAY)) == (
         "2 overdue, 0 due today, 1 due soon, 1 on track, 1 completed")
 
 
@@ -156,7 +157,7 @@ def test_summary_by_owner_puts_most_overdue_first():
 # --- exports --------------------------------------------------------------
 
 def test_json_export():
-    data = json.loads(to_json(load_tasks(SAMPLE), TODAY))
+    data = json.loads(to_json(load_tasks(SAMPLE), SAMPLE_TODAY))
     assert data["today"] == "2027-01-16"
     assert data["summary"]["overdue"] == 2
     first = data["tasks"][0]
@@ -165,7 +166,7 @@ def test_json_export():
 
 
 def test_csv_export_round_trips():
-    rows = list(csv.DictReader(io.StringIO(to_csv(load_tasks(SAMPLE), TODAY))))
+    rows = list(csv.DictReader(io.StringIO(to_csv(load_tasks(SAMPLE), SAMPLE_TODAY))))
     assert len(rows) == 5
     assert set(rows[0]) == set(tracker.EXPORT_FIELDS)
     assert rows[4]["status"] == "completed" and rows[4]["follow_up"] == ""
@@ -173,7 +174,7 @@ def test_csv_export_round_trips():
 
 def test_markdown_export_escapes_pipes():
     md = to_markdown([_task(task="Fix A | B", due=date(2026, 12, 1))], TODAY)
-    assert "**Deadlines as of 2027-01-16:** 1 overdue" in md
+    assert "**Deadlines as of 2026-12-12:** 1 overdue" in md
     assert "Fix A \\| B" in md
     assert md.count("\n") == 5  # summary, blank, header, rule, one row
 
