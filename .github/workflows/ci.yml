@@ -34,4 +34,4 @@ jobs:
       - name: Smoke-test the CLI
         run: |
           python tracker.py --demo
-          python tracker.py tasks.csv --today 2026-12-12
+          python tracker.py tasks.csv --today 2027-01-16
