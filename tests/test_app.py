@@ -77,8 +77,8 @@ def test_export_formats(client):
 
 def test_upload_csv_is_shown_and_filterable(client):
     text = ("id,client,task,owner,due_date,status\n"
-            "1,Zeta Corp,Review <contract>,Sara,2026-12-01,open\n"
-            "2,Zeta Corp,Book venue,Omar,2026-12-30,open\n")
+            "1,Zeta Corp,Review <contract>,Sara,2027-01-05,open\n"
+            "2,Zeta Corp,Book venue,Omar,2027-02-03,open\n")
     resp = _upload(client, text, today=SAMPLE_DAY)
     html = resp.get_data(as_text=True)
     assert resp.status_code == 200
