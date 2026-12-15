@@ -83,19 +83,16 @@ def test_main_demo_and_today_flags(capsys):
     tracker.main(["--demo", "--today", "2026-12-12"])
     out = capsys.readouterr().out
     assert "Today: 2026-12-12" in out
-    assert "'overdue': 2" in out
-    assert "'due_today': 1" in out
-    assert "'due_soon': 1" in out
-    assert "'on_track': 1" in out
-    assert "'completed': 1" in out
+    assert ("Summary: 2 overdue, 1 due today, 1 due soon, 1 on track, "
+            "1 completed") in out
 
     # --today also pins a real CSV to a reference date.
     csv_path = Path(__file__).parents[1] / "tasks.csv"
     tracker.main([str(csv_path), "--today", "2026-12-12"])
     out = capsys.readouterr().out
     assert "Today: 2026-12-12" in out
-    assert "'overdue': 2" in out
-    assert "'due_soon': 1" in out
+    assert "2 overdue" in out
+    assert "1 due soon" in out
 
 
 def test_load_tasks_rejects_malformed_rows(tmp_path):

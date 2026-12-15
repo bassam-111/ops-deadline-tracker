@@ -1,6 +1,6 @@
-id,client,task,owner,due_date,status
-1,Acme Media,Deliver edited property photos,Bassam,2026-12-11,open
-2,Northwind Realty,Confirm vendor invoice payment,Bassam,2026-12-10,open
-3,Harbor Homes,Send weekly status report,Bassam,2026-12-14,open
-4,BluePeak Studios,Close onboarding checklist,Bassam,2026-12-20,open
-5,Acme Media,Archive completed shoot files,Bassam,2026-12-04,done
+id,client,task,owner,due_date,status,priority
+1,Acme Media,Deliver edited property photos,Bassam,2026-12-11,open,high
+2,Northwind Realty,Confirm vendor invoice payment,Bassam,2026-12-10,open,normal
+3,Harbor Homes,Send weekly status report,Bassam,2026-12-14,open,normal
+4,BluePeak Studios,Close onboarding checklist,Bassam,2026-12-20,open,low
+5,Acme Media,Archive completed shoot files,Bassam,2026-12-04,done,low
