@@ -3,11 +3,13 @@ from pathlib import Path
 
 from tracker import Task, load_tasks, summary
 
+SAMPLE_TODAY = date(2027, 1, 16)  # bundled tasks.csv sample mix date
+
 
 def test_summary_classifies_sample_tasks():
     tasks = load_tasks(Path(__file__).parents[1] / "tasks.csv")
 
-    assert summary(tasks, date(2026, 12, 12)) == {
+    assert summary(tasks, SAMPLE_TODAY) == {
         "overdue": 2,
         "due_today": 0,
         "due_soon": 1,
@@ -18,7 +20,7 @@ def test_summary_classifies_sample_tasks():
 
 def test_sample_task_statuses_and_follow_up():
     tasks = load_tasks(Path(__file__).parents[1] / "tasks.csv")
-    today = date(2026, 12, 12)
+    today = SAMPLE_TODAY
 
     assert tasks[0].sla_status(today) == "overdue"
     assert "1 day(s) ago" in tasks[0].follow_up_draft(today)
@@ -69,7 +71,7 @@ def test_demo_tasks_are_relative_to_today():
     expected = {"overdue": 2, "due_today": 1, "due_soon": 1,
                 "on_track": 1, "completed": 1}
     # Same mix whatever "today" is, including long after the fixed
-    # Dec 2026 dates in the bundled tasks.csv.
+    # Jan 2027 dates in the bundled tasks.csv.
     for today in (date(2026, 10, 28), date(2026, 12, 12), date(2030, 1, 15)):
         tasks = demo_tasks(today)
         assert summary(tasks, today) == expected
@@ -88,9 +90,9 @@ def test_main_demo_and_today_flags(capsys):
 
     # --today also pins a real CSV to a reference date.
     csv_path = Path(__file__).parents[1] / "tasks.csv"
-    tracker.main([str(csv_path), "--today", "2026-12-12"])
+    tracker.main([str(csv_path), "--today", "2027-01-16"])
     out = capsys.readouterr().out
-    assert "Today: 2026-12-12" in out
+    assert "Today: 2027-01-16" in out
     assert "2 overdue" in out
     assert "1 due soon" in out
 
