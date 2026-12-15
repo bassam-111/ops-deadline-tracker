@@ -1,5 +1,7 @@
 # Ops Deadline Tracker
 
+[![CI](https://github.com/bassam-111/ops-deadline-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/bassam-111/ops-deadline-tracker/actions/workflows/ci.yml)
+
 A small operations tool for people who juggle many client tasks at once:
 it reads tasks from a CSV, flags what is overdue / due today / due soon,
 and drafts a polite follow-up message for anything that needs chasing.
@@ -69,6 +71,10 @@ needed — swap `tasks.csv` for your own task list and it just works.
 ```bash
 python -m pytest -q
 ```
+
+GitHub Actions runs the test suite and a CLI smoke test on Python
+3.10–3.13 for every push to `main` and every pull request
+(see `.github/workflows/ci.yml`).
 
 ## License
 
