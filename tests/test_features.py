@@ -13,7 +13,7 @@ from tracker import (Task, filter_tasks, format_summary, load_tasks,
                      summary_by, to_csv, to_ics, to_json, to_markdown)
 
 HEADER = "id,client,task,owner,due_date,status\n"
-TODAY = date(2026, 12, 12)
+TODAY = date(2027, 1, 16)
 SAMPLE = Path(__file__).parents[1] / "tasks.csv"
 
 
@@ -157,7 +157,7 @@ def test_summary_by_owner_puts_most_overdue_first():
 
 def test_json_export():
     data = json.loads(to_json(load_tasks(SAMPLE), TODAY))
-    assert data["today"] == "2026-12-12"
+    assert data["today"] == "2027-01-16"
     assert data["summary"]["overdue"] == 2
     first = data["tasks"][0]
     assert first["status"] == "overdue" and first["priority"] == "high"
@@ -173,7 +173,7 @@ def test_csv_export_round_trips():
 
 def test_markdown_export_escapes_pipes():
     md = to_markdown([_task(task="Fix A | B", due=date(2026, 12, 1))], TODAY)
-    assert "**Deadlines as of 2026-12-12:** 1 overdue" in md
+    assert "**Deadlines as of 2027-01-16:** 1 overdue" in md
     assert "Fix A \\| B" in md
     assert md.count("\n") == 5  # summary, blank, header, rule, one row
 
@@ -199,7 +199,7 @@ def test_ics_export():
 # --- CLI flags ------------------------------------------------------------
 
 def _cli(capsys, *args):
-    tracker.main([str(SAMPLE), "--today", "2026-12-12", *args])
+    tracker.main([str(SAMPLE), "--today", "2027-01-16", *args])
     return capsys.readouterr().out
 
 

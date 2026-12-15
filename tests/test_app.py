@@ -7,7 +7,7 @@ import pytest
 
 from app import app
 
-SAMPLE_DAY = "2026-12-12"
+SAMPLE_DAY = "2027-01-16"
 
 
 @pytest.fixture
